@@ -55,6 +55,8 @@ var coverage = settingtest.Shared.With(settingtest.Coverage{
 		"Lounge.Music":    "the same",
 		"Lounge.Video":    "the same",
 		"Lounge.OnDemand": "the same",
+
+		"Timers.WatchNodes": "Home Assistant's timers_watch_nodes text entity and timer_watch_nodes action",
 	},
 })
 

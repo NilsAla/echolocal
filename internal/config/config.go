@@ -18,6 +18,7 @@ type Config struct {
 	Ring       Ring       `json:"ring"`
 
 	Lounge schema.Lounge `json:"lounge,omitzero"`
+	Timers Timers        `json:"timers,omitzero"`
 }
 
 func Defaults() Config {
@@ -51,6 +52,7 @@ func (w Writer) Speaker() SpeakerWriter       { return SpeakerWriter{st: w.st} }
 func (w Writer) Volume() VolumeWriter         { return VolumeWriter{st: w.st} }
 func (w Writer) Microphone() MicrophoneWriter { return MicrophoneWriter{st: w.st} }
 func (w Writer) Ring() RingWriter             { return RingWriter{st: w.st} }
+func (w Writer) Timers() TimersWriter         { return TimersWriter{st: w.st} }
 
 type Labelled interface{ Label() string }
 

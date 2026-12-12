@@ -44,6 +44,12 @@ var get = sync.OnceValue(func() *timer.Timers {
 		Countdown: &ring{claim: countdown},
 		Home:      homeassistant.Get(),
 		Node:      func() string { return layout.Slug(config.Get().Device.Name) },
+		WatchNodes: func() []string {
+			return config.Get().Timers.WatchNodes
+		},
+		SaveWatchNodes: func(nodes []string) error {
+			return config.Set().Timers().WatchNodes(nodes)
+		},
 	})
 	homeassistant.Get().Linked.Listen(func(struct{}) { t.Recover() })
 	return t

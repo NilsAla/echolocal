@@ -71,4 +71,9 @@ var (
 		func() *storage.Store[Config] { return store().Store },
 		func(c *Config) *schema.Lounge { return &c.Lounge },
 	)
+
+	TimersSection = storage.Bind(
+		func() *storage.Store[Config] { return store().Store },
+		func(c *Config) *Timers { return &c.Timers },
+	)
 )

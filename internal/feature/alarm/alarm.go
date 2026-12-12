@@ -29,9 +29,12 @@ var get = sync.OnceValue(func() *alarm.Alarms {
 	ringing := led.Get().Claim(led.PriorityAlarm)
 	dawning := led.Get().Claim(led.PriorityTimer)
 	a := alarm.New(alarm.Options{
-		Saved:   remember.NewSlot[[]alarm.Alarm](featureremember.Get(), "alarms"),
-		Snoozes: remember.NewSlot[map[string]time.Time](featureremember.Get(), "alarm_snoozes"),
-		Chime:   alerts.Get().RingAlarm,
+		Saved:    remember.NewSlot[[]alarm.Alarm](featureremember.Get(), "alarms"),
+		Snoozes:  remember.NewSlot[map[string]time.Time](featureremember.Get(), "alarm_snoozes"),
+		Runtime:  remember.NewSlot[alarm.Runtime](featureremember.Get(), "alarm_runtime"),
+		Chime:    alerts.Get().RingAlarm,
+		TryChime: alerts.Get().TryRingAlarm,
+		Stream:   openStream,
 		Duck: func() func() {
 			unduck := speaker.Sound().Backgrounds().Duck()
 			ringing.Play(led.EffectPulse, ringingColor)

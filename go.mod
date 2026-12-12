@@ -15,6 +15,8 @@ require (
 	github.com/zserge/microwakeword v0.0.0-20260330234603-bfaf3840114e
 )
 
+replace github.com/ygelfand/libcountertop => github.com/NilsAla/libcountertop v0.1.1-0.20261212231425-8c95f117afbe
+
 require (
 	charm.land/huh/v2 v2.0.3 // indirect
 	filippo.io/cpace v0.0.0-20210101143347-24d601e2e469 // indirect

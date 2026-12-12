@@ -44,5 +44,8 @@ func (s *Store) Set() Writer      { return Writer{SharedWriter: s.shared, st: s}
 func (s *Store) started(d Device) { s.Runtime(func(c *Config) { c.Device = d }) }
 func cloneConfig(c Config) Config {
 	c.Shared = c.Clone()
+	if c.Timers.WatchNodes != nil {
+		c.Timers.WatchNodes = append([]string(nil), c.Timers.WatchNodes...)
+	}
 	return c
 }
